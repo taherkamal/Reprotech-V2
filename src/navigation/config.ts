@@ -23,7 +23,14 @@ import {
   Sparkles,
   HelpCircle,
   Building,
-  Clock
+  Clock,
+  Workflow,
+  UserCheck,
+  FileText,
+  DollarSign,
+  BookOpen,
+  Target,
+  Droplets
 } from 'lucide-react';
 
 export interface NavItem {
@@ -88,13 +95,6 @@ export const navigationConfig: NavGroup[] = [
         description: 'Phenotypic data and analysis'
       },
       {
-        id: 'ultrasound',
-        title: 'Ultrasound',
-        href: '/modules/ultrasound',
-        icon: Monitor,
-        description: 'Ultrasound examinations and imaging'
-      },
-      {
         id: 'vaccinations',
         title: 'Vaccinations',
         href: '/modules/vaccinations',
@@ -110,11 +110,49 @@ export const navigationConfig: NavGroup[] = [
     color: 'pink',
     items: [
       {
+        id: 'integration-hub',
+        title: 'Integration Hub',
+        href: '/modules/integration-hub',
+        icon: Workflow,
+        description: 'Unified workflow management & cross-module analytics',
+        badge: 'PHASE 4'
+      },
+      {
+        id: 'calendar',
+        title: 'Reproduction Calendar',
+        href: '/modules/calendar',
+        icon: Calendar,
+        description: 'Unified reproductive activity calendar'
+      },
+      {
+        id: 'ultrasound',
+        title: 'Ultrasound',
+        href: '/modules/ultrasound',
+        icon: Monitor,
+        description: 'Ultrasound examinations and reproductive monitoring'
+      },
+      {
         id: 'breeding',
         title: 'Breeding',
         href: '/modules/breeding',
         icon: Heart,
         description: 'Breeding programs and genetics'
+      },
+      {
+        id: 'opu',
+        title: 'OPU (Ovum Pick-Up)',
+        href: '/modules/opu',
+        icon: Microscope,
+        description: 'Ovum pick-up sessions and oocyte collection',
+        badge: 'NEW'
+      },
+      {
+        id: 'embryo-detail',
+        title: 'Embryo Detail',
+        href: '/modules/embryo-detail',
+        icon: FlaskConical,
+        description: 'Comprehensive embryo tracking and quality assessment',
+        badge: 'NEW'
       },
       {
         id: 'flushing',
@@ -131,18 +169,26 @@ export const navigationConfig: NavGroup[] = [
         description: 'Embryo transfer management'
       },
       {
-        id: 'advanced-reproduction',
-        title: 'Advanced Reproduction',
-        href: '/modules/advanced-reproduction',
-        icon: Brain,
-        description: 'Advanced reproductive technologies'
-      },
-      {
         id: 'semen-management',
         title: 'Semen Management',
         href: '/modules/semen-management',
         icon: TestTube,
         description: 'Semen collection and analysis'
+      },
+      {
+        id: 'fertilization',
+        title: 'Fertilization',
+        href: '/modules/fertilization',
+        icon: Zap,
+        description: 'IVF, ICSI, and SCNT fertilization management',
+        badge: 'PHASE 2'
+      },
+      {
+        id: 'reproduction-hub',
+        title: 'Reproduction Hub',
+        href: '/modules/reproduction-hub',
+        icon: Brain,
+        description: 'Central Intelligence & Control for Reproductive Management'
       }
     ]
   },
@@ -167,13 +213,6 @@ export const navigationConfig: NavGroup[] = [
         description: 'Clinical workflow management'
       },
       {
-        id: 'clinical-hub',
-        title: 'Clinical Hub',
-        href: '/modules/clinical-hub',
-        icon: HelpCircle,
-        description: 'Centralized clinical operations'
-      },
-      {
         id: 'clinical-scheduling',
         title: 'Clinical Scheduling',
         href: '/modules/clinical-scheduling',
@@ -193,6 +232,14 @@ export const navigationConfig: NavGroup[] = [
         href: '/modules/lab-results',
         icon: Beaker,
         description: 'Laboratory results and analysis'
+      },
+      {
+        id: 'media-preparation',
+        title: 'Media Preparation',
+        href: '/modules/media-preparation',
+        icon: Droplets,
+        description: 'Media formula management, batch preparation, and quality control',
+        badge: 'NEW'
       }
     ]
   },
@@ -202,6 +249,14 @@ export const navigationConfig: NavGroup[] = [
     icon: Dna,
     color: 'indigo',
     items: [
+      {
+        id: 'ai-analytics',
+        title: 'AI Analytics & Intelligence',
+        href: '/modules/ai-analytics',
+        icon: Brain,
+        description: 'AI-powered predictive analytics & machine learning insights',
+        badge: 'PHASE 5'
+      },
       {
         id: 'snp-analysis',
         title: 'SNP Analysis',
@@ -233,6 +288,22 @@ export const navigationConfig: NavGroup[] = [
     ]
   },
   {
+    id: 'research-studies',
+    title: 'Research & Studies',
+    icon: FlaskConical,
+    color: 'violet',
+    items: [
+      {
+        id: 'research',
+        title: 'Research Management',
+        href: '/modules/research',
+        icon: FlaskConical,
+        description: 'Comprehensive research lifecycle management',
+        badge: 'NEW'
+      }
+    ]
+  },
+  {
     id: 'customer-crm',
     title: 'Customer & CRM',
     icon: Users,
@@ -244,35 +315,125 @@ export const navigationConfig: NavGroup[] = [
         href: '/modules/customers',
         icon: Users,
         description: 'Customer relationship management'
+      }
+    ]
+  },
+  {
+    id: 'finance-cost-centers',
+    title: 'Finance & Cost Centers',
+    icon: DollarSign,
+    color: 'emerald',
+    items: [
+      {
+        id: 'finance',
+        title: 'Finance Management',
+        href: '/modules/finance',
+        icon: DollarSign,
+        description: 'Comprehensive financial management with cost center analysis',
+        badge: 'COMPREHENSIVE'
+      }
+    ]
+  },
+  {
+    id: 'inventory-management',
+    title: 'Inventory Management',
+    icon: Package,
+    color: 'teal',
+    items: [
+      {
+        id: 'inventory',
+        title: 'Inventory Control',
+        href: '/modules/inventory',
+        icon: Package,
+        description: 'Complete inventory and stock management system',
+        badge: 'PHASE 1'
       },
       {
-        id: 'calendar',
-        title: 'Calendar',
-        href: '/modules/calendar',
-        icon: Calendar,
-        description: 'Calendar and scheduling system'
+        id: 'module-integration',
+        title: 'Module Integration',
+        href: '/modules/module-integration',
+        icon: Workflow,
+        description: 'Cross-module integration and procedure kit management',
+        badge: 'PHASE 3'
+      },
+      {
+        id: 'biobank-integration',
+        title: 'Biobank Integration',
+        href: '/modules/biobank-integration',
+        icon: FlaskConical,
+        description: 'LN₂ tank management and biobank sample tracking',
+        badge: 'PHASE 4'
+      },
+      {
+        id: 'procurement-management',
+        title: 'Procurement Management',
+        href: '/modules/procurement-management',
+        icon: Building,
+        description: 'Supplier management and purchase order automation',
+        badge: 'PHASE 5'
+      },
+      {
+        id: 'inventory-analytics',
+        title: 'Inventory Analytics',
+        href: '/modules/inventory-analytics',
+        icon: BarChart3,
+        description: 'AI-powered analytics and predictive insights',
+        badge: 'PHASE 6'
       }
     ]
   },
   {
     id: 'biobank-samples',
     title: 'Biobank & Samples',
-    icon: Package,
-    color: 'teal',
+    icon: FlaskConical,
+    color: 'cyan',
     items: [
+      {
+        id: 'sample-management',
+        title: 'Sample Management',
+        href: '/modules/sample-management',
+        icon: FlaskConical,
+        description: 'Comprehensive biological sample tracking and management',
+        badge: 'NEW'
+      },
       {
         id: 'biobank',
         title: 'Biobank',
         href: '/modules/biobank',
-        icon: Package,
-        description: 'Biobank sample management'
-      },
-      {
-        id: 'inventory',
-        title: 'Inventory',
-        href: '/modules/inventory',
         icon: Database,
-        description: 'Inventory and stock management'
+        description: 'Biobank sample management'
+      }
+    ]
+  },
+  {
+    id: 'human-resources',
+    title: 'Human Resources',
+    icon: UserCheck,
+    color: 'amber',
+    items: [
+      {
+        id: 'human-resources',
+        title: 'HR Management',
+        href: '/modules/human-resources',
+        icon: UserCheck,
+        description: 'Employee management, attendance, and leave tracking',
+        badge: 'PHASE 2'
+      }
+    ]
+  },
+  {
+    id: 'tender-management',
+    title: 'Tender Management',
+    icon: FileText,
+    color: 'slate',
+    items: [
+      {
+        id: 'tender-management',
+        title: 'Tender Management',
+        href: '/modules/tender-management',
+        icon: FileText,
+        description: 'Government and institutional tender management system',
+        badge: 'PHASE 1'
       }
     ]
   }
